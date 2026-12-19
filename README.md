@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CUSAT Union Website
 
-## Getting Started
+The official website of the CUSAT Student Union: union news, events, gallery, previous unions and student services in one place.
 
-First, run the development server:
+**Status:** In development. First release planned for January 2027.
+**Live site:** _coming soon_
+
+## What's on the site
+
+- **Home:** union photo, impact numbers, quick links and latest updates
+- **About:** union committee, previous unions and clubs
+- **Updates:** announcements, events, notices, interventions and the magazine
+- **Gallery:** photo albums with a full-screen viewer
+- **Services:** requests and grievances, blood bank and scribe cell (forms first, full portal later)
+- **Contact:** message form, office-bearer details and campus map
+
+## Built with
+
+- [Next.js](https://nextjs.org) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- Hosted as a static site (GitHub Pages for previews, university server for the live site)
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
+git clone https://github.com/<your-username>/union-website.git
+cd union-website
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To build the static site:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+The finished site is written to the `out` folder.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+content/          Page content as JSON (stats, updates, services, members)
+public/           Images, including public/gallery for album photos
+src/app/          Pages
+src/components/   Shared components (navigation, footer, cards, animations)
+docs/             Design specification and reference images
+scripts/          Helper scripts, for example image resizing
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Updating content
 
-## Deploy on Vercel
+Most changes need no code. Edit the files in `content/`, for example `content/updates.json` to add an announcement, then open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the steps.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Landing page design specification](docs/design/landing-page.md): colours, fonts, components and motion
+- [Docs index](docs/README.md)
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## Contact
+
+Union office, CUSAT. Email: cusatstudentsunion@gmail.com
+
+## License
+
+_To be decided by the union._ Until a license is added, all rights are reserved.
