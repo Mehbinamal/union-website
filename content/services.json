@@ -1,0 +1,8 @@
+[
+  { "label": "Submit Request", "icon": "ChatCircleDots", "link": "/services/requests" },
+  { "label": "Grievance Portal", "icon": "Megaphone", "link": "/services/grievances" },
+  { "label": "Event Updates", "icon": "CalendarDots", "link": "/updates/events" },
+  { "label": "Notices", "icon": "FileText", "link": "/updates/notices" },
+  { "label": "Union Committee", "icon": "UsersThree", "link": "/about/committee" },
+  { "label": "Gallery", "icon": "Image", "link": "/gallery" }
+]

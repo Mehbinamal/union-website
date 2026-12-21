@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "headline": "വിദ്യാർത്ഥികളുടെ ശബ്ദം; ഒരുമയുടെ ശക്തി",
+    "tagline": "Your voice, our strength.",
+    "supporting": "The CUSAT Union listens, acts and works to make campus life better for every student.",
+    "cta": { "label": "Know More", "href": "/about" },
+    "image": { "src": "/images/hero-group.svg", "alt": "Members of the CUSAT Union standing together on campus" }
+  },
+  "banner": {
+    "headline": "Be part of the change",
+    "body": "Join the union's initiatives, from blood donation drives to student support, and help shape campus life.",
+    "cta": { "label": "Join Our Initiatives", "href": "/get-involved" },
+    "image": { "src": "/images/campus.svg" }
+  },
+  "footer": {
+    "tagline": "Student Power. Collective Progress.",
+    "social": [
+      { "label": "Instagram", "icon": "InstagramLogo", "href": "https://www.instagram.com/" },
+      { "label": "YouTube", "icon": "YoutubeLogo", "href": "https://www.youtube.com/" },
+      { "label": "Facebook", "icon": "FacebookLogo", "href": "https://www.facebook.com/" },
+      { "label": "LinkedIn", "icon": "LinkedinLogo", "href": "https://www.linkedin.com/" }
+    ]
+  }
+}
