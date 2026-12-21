@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" width="200" height="56" role="img" aria-label="CUSAT Union">
+  <!-- PLACEHOLDER: replace with the official union logo (SVG) -->
+  <circle cx="28" cy="28" r="24" fill="#B51226"/>
+  <text x="28" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">CU</text>
+  <text x="62" y="26" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#B51226">CUSAT</text>
+  <text x="62" y="46" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#1E1A1B">Union</text>
+</svg>
