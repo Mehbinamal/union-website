@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <!-- PLACEHOLDER: replace with a real campus photograph (WebP) -->
+  <rect width="1200" height="800" fill="#D9DEE5"/>
+  <rect y="560" width="1200" height="240" fill="#8FA58A"/>
+  <rect x="300" y="260" width="600" height="320" fill="#B9A99B"/>
+  <polygon points="260,260 600,120 940,260" fill="#8C7B6E"/>
+  <g fill="#F3EDE6"><rect x="350" y="320" width="70" height="110"/><rect x="460" y="320" width="70" height="110"/><rect x="570" y="320" width="70" height="110"/><rect x="680" y="320" width="70" height="110"/><rect x="790" y="320" width="70" height="110"/></g>
+</svg>

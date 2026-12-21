@@ -9,7 +9,7 @@ export default async function ComingSoon({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const name = decodeURIComponent(slug[slug.length - 1]).replace(/-/g, " ");
   return (
-    <Container className="py-24 text-center">
+    <Container className="pt-32 pb-24 text-center">
       <h1 className="font-serif text-3xl font-bold text-ink-900 capitalize">{name}</h1>
       <p className="mt-3 text-ink-600">This page is coming soon.</p>
       <div className="mt-8">

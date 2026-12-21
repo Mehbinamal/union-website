@@ -6,20 +6,27 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CaretDown, List, Star, X } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "./Button";
-import { loginHref, navLinks, type NavLink } from "@/lib/nav";
+import { bloodBankHref, loginHref, navLinks, wordmark, type NavLink } from "@/lib/nav";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Link label with the sliding 2px underline (offset 8px). */
+function Wordmark({ className = "" }: { className?: string }) {
+  return (
+    <span className={`flex-col text-[11px] leading-[1.35] font-extrabold tracking-[0.18em] text-white uppercase ${className}`}>
+      <span>{wordmark[0]}</span>
+      <span>{wordmark[1]}</span>
+    </span>
+  );
+}
+
+/** Link label with the sliding 2px red underline. */
 function NavLabel({ active, children }: { active: boolean; children: React.ReactNode }) {
   return (
     <span
-      className={`relative after:absolute after:inset-x-0 after:-bottom-2 after:h-0.5 after:origin-left after:bg-red-600 after:transition-transform after:duration-200 ${
-        active
-          ? "text-white after:scale-x-100"
-          : "text-white/85 after:scale-x-0 group-hover:text-white group-hover:after:scale-x-100"
+      className={`relative after:absolute after:inset-x-0 after:-bottom-2 after:h-0.5 after:origin-left after:bg-red-500 after:transition-transform after:duration-200 ${
+        active ? "text-white after:scale-x-100" : "text-white/90 after:scale-x-0 group-hover:after:scale-x-100"
       }`}
     >
       {children}
@@ -27,11 +34,12 @@ function NavLabel({ active, children }: { active: boolean; children: React.React
   );
 }
 
-function ServicesMenu({ item, pathname }: { item: NavLink; pathname: string }) {
+function DropdownMenu({ item, pathname, scrolled }: { item: NavLink; pathname: string; scrolled: boolean }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const active = isActive(pathname, item.href);
+  const menuId = `menu-${item.label.toLowerCase()}`;
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -75,23 +83,24 @@ function ServicesMenu({ item, pathname }: { item: NavLink; pathname: string }) {
         ref={buttonRef}
         type="button"
         aria-expanded={open}
-        aria-controls="services-menu"
+        aria-controls={menuId}
         onClick={() => setOpen((o) => !o)}
-        className="group inline-flex min-h-[44px] items-center gap-1 text-[0.9375rem] font-medium"
+        className="group inline-flex min-h-[44px] items-center gap-1.5 text-base font-medium"
       >
         <NavLabel active={active}>{item.label}</NavLabel>
         <CaretDown
-          size={14}
+          size={12}
           weight="bold"
           aria-hidden="true"
-          className={`transition-transform duration-200 ${open ? "rotate-180" : ""} text-white/70`}
+          className={`text-white/90 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2">
+        // The pill is 64px (56px once scrolled) tall; margin keeps the menu 8px below its bottom edge.
+        <div className={`absolute top-full left-1/2 z-50 -translate-x-1/2 ${scrolled ? "mt-[14px]" : "mt-[18px]"}`}>
           <ul
-            id="services-menu"
-            className="w-56 rounded-card border border-white/15 bg-[#171717]/95 p-2 text-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl"
+            id={menuId}
+            className="w-60 rounded-[20px] border border-line-on-dark bg-ink-950/95 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
           >
             {item.children?.map((child) => (
               <li key={child.href}>
@@ -99,7 +108,7 @@ function ServicesMenu({ item, pathname }: { item: NavLink; pathname: string }) {
                   href={child.href}
                   data-menu-item
                   aria-current={isActive(pathname, child.href) ? "page" : undefined}
-                  className="flex min-h-[44px] items-center rounded-badge px-3 text-[0.9375rem] font-medium text-white/85 hover:bg-white/10 hover:text-white"
+                  className="flex min-h-[44px] items-center rounded-[14px] px-4 text-[0.9375rem] font-medium text-white/90 hover:bg-white/10 hover:text-white"
                 >
                   {child.label}
                 </Link>
@@ -115,8 +124,16 @@ function ServicesMenu({ item, pathname }: { item: NavLink; pathname: string }) {
 export function Navbar() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => setMenuOpen(false), [pathname]);
 
@@ -140,25 +157,31 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 px-3 pt-2 sm:px-5 lg:px-[18px]">
+      <header className="fixed inset-x-0 top-4 z-50 px-4">
         <nav
           aria-label="Main"
-          className="mx-auto flex h-[60px] w-full items-center justify-between gap-4 rounded-[22px] border border-white/15 bg-[#111111]/75 px-4 shadow-[0_8px_32px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-colors duration-200 sm:px-6"
+          className={`relative mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 rounded-[28px] border border-line-on-dark bg-ink-950/85 px-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-[height,backdrop-filter] duration-200 lg:px-6 ${
+            scrolled ? "h-14 backdrop-blur-xl" : "h-16 backdrop-blur-md"
+          }`}
         >
-          <Link href="/" aria-label="CUSAT Union home" className="shrink-0">
-            <Image src="/logo-white.svg" alt="CUSAT Union" width={200} height={56} unoptimized priority className="h-auto w-[180px]" />
+          {/* Left: logo mark, divider, wordmark (logo links home; there is no Home link) */}
+          <Link href="/" aria-label="CUSAT Student Union home" className="flex shrink-0 items-center gap-3">
+            <Image src="/images/logo-mark.svg" alt="" width={40} height={40} unoptimized priority className="size-10" />
+            <span aria-hidden="true" className="hidden h-6 w-px bg-line-on-dark lg:block" />
+            <Wordmark className="hidden lg:flex" />
           </Link>
 
-          <ul className="hidden items-center gap-8 lg:flex">
+          {/* Centre: links */}
+          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((item) =>
               item.children ? (
-                <ServicesMenu key={item.href} item={item} pathname={pathname} />
+                <DropdownMenu key={item.href} item={item} pathname={pathname} scrolled={scrolled} />
               ) : (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className="group inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium"
+                    className="group inline-flex min-h-[44px] items-center text-base font-medium"
                   >
                     <NavLabel active={isActive(pathname, item.href)}>{item.label}</NavLabel>
                   </Link>
@@ -167,16 +190,26 @@ export function Navbar() {
             )}
           </ul>
 
-          <div className="flex items-center gap-2">
-            <Button
-              href={loginHref}
-              size="sm"
-              arrow={false}
-              className="gap-2 px-4 text-[0.8rem] font-bold uppercase tracking-[0.08em] sm:px-5"
+          {/* Right */}
+          <div className="flex items-center gap-3 xl:gap-5">
+            <Link
+              href={bloodBankHref}
+              className="hidden min-h-[44px] items-center text-base font-medium text-white/90 hover:text-white xl:inline-flex"
             >
-              <Star size={14} weight="fill" aria-hidden="true" />
+              Blood bank
+            </Link>
+            <Button href={loginHref} variant="onDark" icon={<Star size={16} weight="fill" aria-hidden="true" />} className="hidden lg:inline-flex">
               Student Login
             </Button>
+
+            {/* Below 1024px: icon-only login and hamburger */}
+            <Link
+              href={loginHref}
+              aria-label="Student Login"
+              className="flex size-11 items-center justify-center rounded-2xl bg-red-on-dark text-white hover:bg-red-600 lg:hidden"
+            >
+              <Star size={20} weight="fill" aria-hidden="true" />
+            </Link>
             <button
               ref={toggleRef}
               type="button"
@@ -184,7 +217,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
-              className="flex size-11 items-center justify-center rounded-badge text-white lg:hidden"
+              className="flex size-11 items-center justify-center rounded-2xl text-white lg:hidden"
             >
               <List size={28} aria-hidden="true" />
             </button>
@@ -192,61 +225,53 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* Rendered outside the header: its backdrop-filter would otherwise trap position: fixed */}
+      {/* Full-screen sheet, rendered outside the header */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            key="overlay"
-            aria-hidden="true"
-            className="fixed inset-0 z-[60] bg-ink-900/40 lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.2 }}
-            onClick={closeMenu}
-          />
-        )}
-        {menuOpen && (
-          <motion.div
-            key="panel"
+            key="sheet"
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label="Main menu"
-            className="fixed inset-y-0 right-0 z-[70] flex w-[min(85vw,360px)] flex-col overflow-y-auto border-l border-white/15 bg-[#111111]/95 p-6 text-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl lg:hidden"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: reduce ? 0 : 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink-950 px-6 pt-4 pb-10 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
           >
-            <button
-              type="button"
-              aria-label="Close menu"
-              autoFocus
-              onClick={closeMenu}
-              className="mb-4 flex size-11 items-center justify-center self-end rounded-badge text-white"
-            >
-              <X size={28} aria-hidden="true" />
-            </button>
-            <ul className="flex flex-col">
+            <div className="flex h-16 items-center justify-between">
+              <Wordmark className="flex" />
+              <button
+                type="button"
+                aria-label="Close menu"
+                autoFocus
+                onClick={closeMenu}
+                className="flex size-11 items-center justify-center rounded-2xl text-white"
+              >
+                <X size={28} aria-hidden="true" />
+              </button>
+            </div>
+
+            <ul className="mt-6 flex flex-col gap-1">
               {navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className={`flex min-h-[48px] items-center text-[1.0625rem] font-medium ${
-                      isActive(pathname, item.href) ? "text-white" : "text-white/85"
+                    className={`display flex min-h-[48px] items-center text-[2rem] ${
+                      isActive(pathname, item.href) ? "text-red-500" : "text-white"
                     }`}
                   >
                     {item.label}
                   </Link>
                   {item.children && (
-                    <ul className="mb-2 ml-3 border-l-2 border-white/20 pl-4">
+                    <ul className="mb-3 ml-1 flex flex-col">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="flex min-h-[44px] items-center text-[0.9375rem] text-white/65 hover:text-white"
+                            className="flex min-h-[44px] items-center text-base text-ink-on-dark hover:text-white"
                           >
                             {child.label}
                           </Link>
@@ -257,6 +282,15 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 flex flex-col items-start gap-3 border-t border-line-on-dark pt-6">
+              <Link href={bloodBankHref} className="flex min-h-[44px] items-center text-base font-medium text-white/90 hover:text-white">
+                Blood bank
+              </Link>
+              <Button href={loginHref} variant="onDark" icon={<Star size={16} weight="fill" aria-hidden="true" />}>
+                Student Login
+              </Button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

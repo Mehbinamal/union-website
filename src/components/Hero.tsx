@@ -20,7 +20,7 @@ export function Hero() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-linear-to-b from-bg to-red-50 pb-12 lg:pb-16">
+    <section ref={sectionRef} className="relative overflow-hidden bg-linear-to-b from-bg to-red-50 pt-24 pb-12 lg:pb-16">
       {/* Red swoosh, top right (decorative) */}
       <svg
         aria-hidden="true"
@@ -33,7 +33,7 @@ export function Hero() {
 
       <Container className="relative grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-4">
         <motion.div
-          className="relative z-20 max-w-xl py-8 lg:py-20"
+          className="relative z-20 max-w-xl py-8 lg:py-16"
           variants={container}
           initial={reduce ? false : "hidden"}
           animate="show"
