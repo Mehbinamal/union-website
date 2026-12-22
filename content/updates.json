@@ -1,6 +1,6 @@
 [
-  { "date": "2026-12-15", "title": "Exam timetable revision request submitted", "preview": "The union has asked for a gap of two days between papers.", "link": "/updates/exam-timetable-revision" },
-  { "date": "2026-12-10", "title": "Blood donation camp this Friday", "preview": "Volunteers are needed at the main gate from 9 AM.", "link": "/updates/blood-donation-camp" },
-  { "date": "2026-12-04", "title": "Library hours extended for exam season", "preview": "The central library now stays open until 9 PM on weekdays.", "link": "/updates/library-hours" },
-  { "date": "2026-11-28", "title": "Scribe cell registrations open", "preview": "Students needing a scribe can now check availability online.", "link": "/updates/scribe-cell-registrations" }
+  { "date": "2026-12-15", "type": "intervention", "title": "Exam timetable revision request submitted", "preview": "The union has asked for a gap of two days between papers.", "link": "/updates/exam-timetable-revision" },
+  { "date": "2026-12-10", "type": "event", "title": "Blood donation camp this Friday", "preview": "Volunteers are needed at the main gate from 9 AM.", "link": "/updates/blood-donation-camp" },
+  { "date": "2026-12-04", "type": "announcement", "title": "Library hours extended for exam season", "preview": "The central library now stays open until 9 PM on weekdays.", "link": "/updates/library-hours" },
+  { "date": "2026-11-28", "type": "announcement", "title": "Scribe cell registrations open", "preview": "Students needing a scribe can now check availability online.", "link": "/updates/scribe-cell-registrations" }
 ]

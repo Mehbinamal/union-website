@@ -21,7 +21,7 @@ export function UpdatesAndBanner() {
     <section aria-label="Latest updates and get involved" className="mt-12 lg:mt-16">
       <Container>
         <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <Reveal className="h-full">
+          <Reveal className="h-full min-w-0">
             <div className="flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card">
               <div className="flex items-center justify-between gap-4">
                 <h2 className="display flex items-center gap-3 text-[1.25rem] text-ink-900 lg:text-[1.5rem]">
@@ -58,7 +58,7 @@ export function UpdatesAndBanner() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="h-full">
+          <Reveal delay={0.08} className="h-full min-w-0">
             <div className="relative isolate flex h-full min-h-[320px] flex-col items-start justify-center overflow-hidden rounded-card p-8 text-white lg:p-10">
               <Image
                 src={banner.image.src}

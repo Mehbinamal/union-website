@@ -1,6 +1,6 @@
 [
-  { "icon": "Megaphone", "value": 120, "suffix": "+", "label": "Interventions", "caption": "Issues raised with the administration" },
-  { "icon": "FileText", "value": 350, "suffix": "+", "label": "Requests", "caption": "Student requests received" },
-  { "icon": "Handshake", "value": 280, "suffix": "+", "label": "Grievances solved", "caption": "Resolved with the departments" },
-  { "icon": "UsersThree", "value": 5000, "suffix": "+", "label": "Students reached", "caption": "Across all departments" }
+  { "value": 248, "decimals": 0, "suffix": "+", "label": "Interventions", "caption": "Issues raised with the administration and followed up." },
+  { "value": 1.2, "decimals": 1, "suffix": "K+", "label": "Requests", "caption": "Student requests received through the union." },
+  { "value": 320, "decimals": 0, "suffix": "+", "label": "Grievances solved", "caption": "Resolved together with the departments." },
+  { "value": 5, "decimals": 0, "suffix": "K+", "label": "Students reached", "caption": "Across every department on campus." }
 ]

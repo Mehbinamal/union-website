@@ -1,6 +1,7 @@
 "use client";
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 
 type Word = { text: string; highlight: boolean };
 
@@ -25,6 +26,8 @@ type Props = {
 /** Anton display heading. Words rise out of a clipped line, once, when scrolled into view. */
 export function DisplayHeading({ text, highlight, tone = "light", as: Tag = "h2", id, className = "" }: Props) {
   const reduce = useReducedMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const isInView = useInView(headingRef, { once: true, amount: 0.3 });
   const at = highlight ? text.lastIndexOf(highlight) : -1;
   const words: Word[] =
     highlight && at >= 0
@@ -39,15 +42,14 @@ export function DisplayHeading({ text, highlight, tone = "light", as: Tag = "h2"
   const accent = tone === "dark" ? "text-red-500" : "text-red-600";
 
   return (
-    <Tag id={id} className={`display text-[2.25rem] text-balance sm:text-[clamp(2.5rem,5vw,4rem)] ${base} ${className}`}>
+    <Tag ref={headingRef} id={id} className={`display text-[2.25rem] text-balance sm:text-[clamp(2.5rem,5vw,4rem)] ${base} ${className}`}>
       {words.map((word, i) => (
         <Fragment key={`${word.text}-${i}`}>
           <span className="-my-[0.1em] inline-block overflow-hidden py-[0.1em] align-bottom">
             <motion.span
               className={`inline-block ${word.highlight ? accent : ""}`}
               initial={reduce ? false : { y: "100%" }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
+              animate={reduce ? undefined : isInView ? { y: 0 } : undefined}
               transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
             >
               {word.text}

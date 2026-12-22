@@ -13,7 +13,7 @@ const item: Variants = {
 };
 
 export function Hero() {
-  const { headline, tagline, supporting, cta, image } = site.hero;
+  const { headline, tagline, supporting, cta, ctaSecondary, image } = site.hero;
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
@@ -66,8 +66,11 @@ export function Hero() {
             {supporting}
           </motion.p>
 
-          <motion.div variants={item} className="mt-8">
+          <motion.div variants={item} className="mt-8 flex flex-wrap gap-3">
             <Button href={cta.href}>{cta.label}</Button>
+            <Button href={ctaSecondary.href} variant="outline" arrow={false}>
+              {ctaSecondary.label}
+            </Button>
           </motion.div>
         </motion.div>
 
