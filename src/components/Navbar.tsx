@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CaretDown, List, Star, X } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "./Button";
+import { ThemeToggle } from "./ThemeToggle";
 import { bloodBankHref, loginHref, navLinks, wordmark, type NavLink } from "@/lib/nav";
 
 function isActive(pathname: string, href: string) {
@@ -192,6 +193,7 @@ export function Navbar() {
 
           {/* Right */}
           <div className="flex items-center gap-3 xl:gap-5">
+            <ThemeToggle />
             <Link
               href={bloodBankHref}
               className="hidden min-h-[44px] items-center text-base font-medium text-white/90 hover:text-white xl:inline-flex"

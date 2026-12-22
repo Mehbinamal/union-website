@@ -9,7 +9,7 @@ export function StatsSection() {
   return (
     <section
       aria-labelledby="impact-heading"
-      className="relative isolate mt-12 overflow-hidden bg-ink-950 py-16 lg:mt-16 lg:py-24"
+      className="relative isolate mt-12 scroll-mt-24 overflow-hidden bg-ink-950 pt-24 pb-16 lg:mt-16 lg:pt-28 lg:pb-24"
     >
       <div
         aria-hidden="true"

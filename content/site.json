@@ -4,6 +4,7 @@
     "tagline": "Your voice, our strength.",
     "supporting": "The CUSAT Union listens, acts and works to make campus life better for every student.",
     "cta": { "label": "Know More", "href": "/about" },
+    "ctaSecondary": { "label": "Explore Services", "href": "/services" },
     "image": { "src": "/images/hero-group.svg", "alt": "Members of the CUSAT Union standing together on campus" }
   },
   "banner": {

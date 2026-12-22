@@ -18,6 +18,27 @@
   --border: #F0D9DC;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --red-500: #F26B78;
+  --red-600: #B51226;
+  --red-100: #3B2025;
+  --red-50: #28191C;
+  --bg: #151213;
+  --surface: #211D1E;
+  --ink-900: #F5EFF0;
+  --ink-600: #C9C0C2;
+  --border: #403537;
+}
+
+[data-theme="dark"] .text-red-600 {
+  color: #F26B78;
+}
+
+[data-theme="dark"] .border-red-600 {
+  border-color: #F26B78;
+}
+
 /* Colours and fonts read from the variables above / from next/font */
 @theme inline {
   --color-red-600: var(--red-600);
